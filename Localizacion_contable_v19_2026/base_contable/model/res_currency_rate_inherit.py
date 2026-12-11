@@ -19,8 +19,8 @@ class CurrencyRate(models.Model):
     # currency_id = fields.Many2one('res.currency',readonly=False,copied=False)
 
 
-    @api.model_create_multi
-    def create(self, vals_list):
+    #@api.model_create_multi
+    def create_no(self, vals_list):
         """
         Sobreescribe el método create para evitar la creación de tasas con fecha anterior a la actual.
         El campo de fecha en el modelo res.currency.rate se llama 'name'.
@@ -55,7 +55,7 @@ class CurrencyRate(models.Model):
 
 
     # Nuevo método: Evitar modificar a una fecha anterior
-    def write(self, vals):
+    def write_no(self, vals):
         """
         Sobreescribe el método write para evitar que se cambie la fecha ('name') 
         de un registro a una fecha anterior a la que ya tenía.
@@ -158,11 +158,11 @@ class CurrencyRate(models.Model):
         lista2 = self.env['product.product'].search([])
         if lista2:
             for item in lista2:
-                item.actualiza_coste()
+                #item.actualiza_coste()
                 item.actualiza_precio_venta_bs()
 
         lista = self.env['product.template'].search([])
         if lista:
             for rec in lista:
-                rec.actualiza_coste()
+                #rec.actualiza_coste()
                 rec.actualiza_precio_venta_bs()

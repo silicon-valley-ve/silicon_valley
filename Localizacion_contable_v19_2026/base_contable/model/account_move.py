@@ -393,11 +393,13 @@ class AccountMove(models.Model):
         if self.amount_igtf!=0:
             if self.move_type in ('out_invoice','out_receipt','out_refund'):
                 type_tax_use='sale'
+                cuenta_igtf=self.env.company.account_igtf_id
             if self.move_type in ('in_invoice','in_receipt','in_refund'):
                 type_tax_use='purchase'
+                cuenta_igtf=self.env.company.account_igtf_p_id
             tax_ids=self.env['account.tax'].search([('aliquot','=','exempt'),('type_tax_use','=',type_tax_use),('company_id','=',self.company_id.id)],limit=1)
             if self.amount_igtf!=0:
-                if not self.env.company.account_igtf_id.id:
+                if not cuenta_igtf: #self.env.company.account_igtf_id.id:
                     raise UserError(_('No hay una cuanta contable para el igtf. Vaya a compañia y asigne una.'))
                 vals=({
                     'name':"Registro de IGTF",
@@ -405,7 +407,7 @@ class AccountMove(models.Model):
                     'price_unit':self.amount_igtf,
                     'tax_ids':tax_ids if tax_ids else '',
                     'move_id':self.id,
-                    'account_id':self.env.company.account_igtf_id.id,
+                    'account_id':cuenta_igtf.id,
                     'linea_exenta':True,
                     })
                 id_line2=self.invoice_line_ids.create(vals)

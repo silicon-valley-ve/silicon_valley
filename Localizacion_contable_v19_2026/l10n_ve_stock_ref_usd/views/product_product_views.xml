@@ -1,0 +1,14 @@
+<odoo>
+    <record id="view_product_product_stock_list_ref_usd" model="ir.ui.view">
+        <field name="name">product.product.stock.list.ref.usd</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='qty_available']" position="after">
+                <field name="ref_currency_id" column_invisible="1"/>
+                <field name="standard_price_usd" string="Costo unitario REF" optional="show"/>
+                <field name="total_value_ref" string="Valor total REF" widget="monetary" options="{'currency_field': 'ref_currency_id'}" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
