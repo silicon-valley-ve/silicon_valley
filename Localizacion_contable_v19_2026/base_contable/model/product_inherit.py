@@ -63,14 +63,14 @@ class Productos(models.Model):
                 self.tasa_dia=det.inverse_company_rate
 
 
-    @api.onchange('standard_price')
+    """@api.onchange('standard_price')
     def actualiza_coste(self):
         for selff in self:
             var_tasa=selff.tasa_dia
             if var_tasa==0:
                 var_tasa=1
             if selff.standard_price!=0:
-                selff.standard_price_usd=selff.standard_price/var_tasa
+                selff.standard_price_usd=selff.standard_price/var_tasa"""
 
 
     @api.onchange('list_price2')
@@ -111,7 +111,7 @@ class ProductProduct(models.Model):
             for det in lista:
                 self.tasa_dia=det.inverse_company_rate
 
-    @api.onchange('standard_price_usd')
+    """@api.onchange('standard_price_usd')
     def actualiza_coste(self):
         for selff in self:
             var_tasa=selff.tasa_dia
@@ -119,7 +119,7 @@ class ProductProduct(models.Model):
                 var_tasa=1
             if selff.standard_price!=0:
                 selff.standard_price_usd=selff.standard_price/var_tasa
-                selff.product_tmpl_id.standard_price_usd=selff.standard_price_usd
+                selff.product_tmpl_id.standard_price_usd=selff.standard_price_usd"""
 
     @api.onchange('lst_price2')
     def actualiza_precio_venta_bs(self):
